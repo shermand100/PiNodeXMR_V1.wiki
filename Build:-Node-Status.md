@@ -1,4 +1,4 @@
-##Node Status
+## Node Status
 
 ![Node Status](https://github.com/shermand100/pinode-xmr/blob/master/Screenshots-v0.6.19/nodestatus.png)
 
@@ -51,3 +51,27 @@ The file df-h.txt is populated by bash script /home/pinodexmr/df-h.sh calling:
     df -h / > /var/www/html/df-h.txt
 
 This script is called every 4 hours via crontab
+
+### Temperature
+
+The 'Temperature' field is populated by a text file embedded by html
+
+     <p> <embed src="temp.txt" </p>
+
+The file temp.txt is populated by bash script /home/pinodexmr/temp.sh calling:
+
+    { sudo /opt/vc/bin/vcgencmd measure_temp & echo "Updates every 60 seconds" & date; } > /var/www/html/temp.txt
+
+This script is called every 60 seconds via crontab
+
+### Memory: RAM/Swap-file Usage
+
+The 'Memory' field is populated by a text file embedded by html
+
+     <p> <embed src="free-h.txt" </p>
+
+The file free-h.txt is populated by bash script /home/pinodexmr/free-h.sh calling:
+
+    free -h -w / > /var/www/html/free-h.txt
+
+This script is called every 60 seconds via crontab
