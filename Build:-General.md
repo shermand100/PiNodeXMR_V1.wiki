@@ -7,7 +7,11 @@ These commands which are needed to populate the Web-UI with data such as ' statu
 
 > ./monerod status > /var/www/html/status.txt
 
-The data that monerod outputs is then imported into the Web-UI via html such as <p> <embed src="status.txt" </p> as user 'www-data' and web home directory as /var/www/html
+The data that monerod outputs is then imported into the Web-UI via html such as 
+
+     <p> <embed src="status.txt" </p> 
+
+as user 'www-data' and web home directory as /var/www/html
 
 For a breakdown of which commands are used on each page see it's specific build page. On reviewing a couple you'll see it follows a very simple repeating method/pattern. I hope file names used in this project/repository are self explanatory with this little context.
 
