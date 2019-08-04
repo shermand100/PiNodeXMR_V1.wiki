@@ -1,4 +1,15 @@
 ## Build:
+### Overview
+
+PiNode-XMR is very simple in it's workings. To generalise it is the Monerod-cli running as a systemd service. Systemd will attempt to restart monerod in the event of crash after 30 seconds. With Monero-cli running it gives the standard functionality for commands/requests listed in the document for [monerod reference material for interacting](https://monerodocs.org/interacting/monerod-reference/)
+
+These commands which are needed to populate the Web-UI with data such as ' status ' or ' print_pool ' are run as crontabs every 60 seconds. The output of these commands are sent to the web server as text files using a format similar to:
+
+> ./monerod status > /var/www/html/status.txt
+
+The data that monerod outputs is then imported into the Web-UI via html such as <p> <embed src="status.txt" </p> as user 'www-data' and web home directory as /var/www/html
+
+For a breakdown of which commands are used on each page see it's specific build page. On reviewing a couple you'll see it follows a very simple repeating method/pattern. I hope file names used in this project/repository are self explanatory with this little context.
 
 ### Dependencies:
 
@@ -68,13 +79,13 @@ Values found in 'bootstatus.sh' indicate the following:
 
 Firewall settings
 
-ufw allow 80		#Web
-ufw allow 8081		#Onion explorer
-ufw allow 443		#SSL 
-ufw allow 18080		#Monero spare
-ufw allow 18081		#Monero node default
-ufw allow 4200		#Web terminal
-ufw allow 22		#SSH
+- ufw allow 80		#Web
+- ufw allow 8081		#Onion explorer
+- ufw allow 443		#SSL 
+- ufw allow 18080		#Monero spare
+- ufw allow 18081		#Monero node default
+- ufw allow 4200		#Web terminal
+- ufw allow 22		#SSH
 
 ### Onion hostname
 
