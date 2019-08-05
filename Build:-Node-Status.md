@@ -94,15 +94,15 @@ Due to permission limits, exceptions are made in the 'sudoers' file (/etc/sudoer
 
 With permission granted the systemd service is started. From here in the systemd config the user under which to run the service can be specified:
 
-`[Service]`
-`ExecStart=/bin/bash enable-swap.sh`
-`WorkingDirectory=/home/pinodexmr/`
-`StandardOutput=inherit`
-`StandardError=inherit`
-`Type=oneshot`
-`RemainAfterExit=true`
-`Restart=no`
-`User=pinodexmr`
+     [Service]
+     ExecStart=/bin/bash enable-swap.sh
+     WorkingDirectory=/home/pinodexmr/
+     StandardOutput=inherit
+     StandardError=inherit
+     Type=oneshot
+     RemainAfterExit=true
+     Restart=no
+     User=pinodexmr
 
 The service runs the command `sudo dphys-swapfile swapon`
 
