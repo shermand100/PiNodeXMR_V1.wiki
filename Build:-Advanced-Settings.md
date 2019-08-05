@@ -104,7 +104,7 @@ This produces the desired effect of rebooting monerod because systemd is still m
 
 Although the format of the UI page doesn't make it clear the 'restart' button functions as intended for the tor & mining node too by exiting monerod for systemd to recover/restart 30 seconds later.
 
-### Bandwidth Optimisation: Speed_up, Speed_down, Out_peers, In_peers and Mining address.
+### Bandwidth Optimisation: Speed_up, Speed_down, Out_peers, In_peers, --strip and Mining address.
 
 These drop down boxes output their selections into bash scripts for the monerod-start.sh scripts (inc tor & mining) to pick up as start flag variables in the following manner:
 
@@ -143,6 +143,46 @@ Note value '-1' is default and this process is repeated for all drop down boxes.
 
 #### Mining address
 
-Is a free text box where any text can be entered and on pressing the 'return' key or clicking outside the text box, any changes made inside the box are outputted. There is no immediate address verification check so a user must ensure it is correct. An incorrect address will be rejected by monerod and logged in the log file.
+Is a free text box where any text can be entered and on pressing the 'return' key or clicking outside the text box, any changes made inside the box are outputted in the same same fashion as the drop-down boxes described above. There is no immediate address verification check so a user must ensure it is correct. An incorrect address will be rejected by monerod and logged in the log file.
 The address text is processed via ajax to the mining-address.php file where 'fopen' and 'fwrite' are  used to put the address entered into the script file /home/pinodexmr/mining-address.sh for monerod-start-mining.sh to pickup as a variable on start.
 
+### Start Monerod - tor [button]
+
+The button works in exactly the same way as the clearnet start button. The difference occurs in the /home/pinodexmr/monerod-start-tor.sh start script to wrap monerod traffic in tor SOCKS so I'll explain this in better detail:
+
+(/home/pindoexmr/monerod-start-tor.sh example)
+
+     DNS_PUBLIC=tcp TORSOCKS_ALLOW_INBOUND=1 ./monero/monerod  --p2p-bind-ip 127.0.0.1 --no-igd --non-interactive
+
+* DNS_PUBLIC=tcp
+  * It is possible to specify tcp however this has only ever caused me problems (example = DNS_PUBLIC=tcp://1.1.1.1) Obtaining connections in this way was much slower and unreliable. When IP is not specified, monerod uses the default list of servers defined in src/common/dns_utils.cpp.
+* TORSOCKS_ALLOW_INBOUND=1
+  * Allows connection from a wallet to be able to broadcast transactions through the tor network.
+* p2p-bind-ip 127.0.0.1
+  * tells monerod that ".onion" p2p addresses can be forwarded to a socks proxy at IP 127.0.0.1
+* no-igd
+  * disable IGD (UPnP port forwarding negotiation), which is pointless with Tor.
+* non-interactive
+  * For clearnet PiNode-XMR passes the flag --detach, this is it's tor replacement for a number of reasons. We cannot pass --detach because stderr/stdout is not available when detached, but torsocks attempts to write to it, and fails with 'invalid argument', causing monerod to fail.
+  * non-interactive = Do not require tty in a foreground mode. Helpful when running in a container. By default monerod runs in a foreground and opens stdin for reading (not possible for reason above). This breaks containerization because no tty gets assigned and monerod process crashes.
+  * So in conjunction with the above point for tor systemd configuration the service 'Type=' must be set to 'simple' not 'forking'.
+
+Therefore the systemd service for tor on the PiNode-XMR is configured as such:
+
+(/etc/systemd/system/monerod-start-tor.service)
+
+     [Unit]
+     Description=Monero Full Node Tor
+     After=network.target
+
+     [Service]
+     User=pinodexmr
+     Group=pinodexmr
+     WorkingDirectory=/home/pinodexmr/
+     RuntimeDirectory=monero
+
+     Type=simple
+     PIDFile=/home/pinodexmr/monero/monerod.pid
+     ExecStart=/usr/bin/torsocks /home/pinodexmr/monerod-start-tor.sh
+     RestartSec=30
+     Restart=always
