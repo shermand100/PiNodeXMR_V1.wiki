@@ -1,6 +1,5 @@
-## Node Status
-
 ![Node Status](https://github.com/shermand100/pinode-xmr/blob/master/Screenshots-v0.6.19/nodestatus.png)
+## Node Status
 
 ### Node Version
 
