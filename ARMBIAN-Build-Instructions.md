@@ -15,6 +15,7 @@ The following dependencies are required:
 ## Security of SSH
 
 Edit:
+*(Save changes in the 'nano' editor with `ctrl+o`. Exit the editor with `ctrl+x`)*
 
 `sudo nano /etc/ssh/sshd_config`
 
@@ -43,10 +44,18 @@ And add `su pinodexmr -c '/home/pinodexmr/boot.sh >> /home/pinodexmr/error.log 2
 
 ## UFW (Uncomplicated firewall) Setup:
 
-sudo ufw allow 80
-sudo ufw allow 8081
-sudo ufw allow 443
-sudo ufw allow 18080
-sudo ufw allow 18081
-sudo ufw allow 4200
-sudo ufw allow 22
+* sudo ufw allow 80
+* sudo ufw allow 8081
+* sudo ufw allow 443
+* sudo ufw allow 18080
+* sudo ufw allow 18081
+* sudo ufw allow 4200
+* sudo ufw allow 22
+* sudo ufw enable
+
+## Create 2GB Swapfile
+
+Edit:
+
+`sudo nano /etc/dphys-swapfile` and find `CONF_SWAPSIZE=1000`. Change it to `CONF_SWAPSIZE=2000`. Save and exit. Then enable the changes with `sudo dphys-swapfile setup`.
+
