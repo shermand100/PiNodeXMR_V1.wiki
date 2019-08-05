@@ -109,6 +109,7 @@ Although the format of the UI page doesn't make it clear the 'restart' button fu
 These drop down boxes output their selections into bash scripts for the monerod-start.sh scripts (inc tor & mining) to pick up as start flag variables in the following manner:
 
 (speed_up snippit/example from html dropdown, value='###' where ### is exported)
+
      ...
      <option value='1536'>1536</option>
      <option value='-1'>2048 [DEFAULT]</option>
@@ -116,6 +117,7 @@ These drop down boxes output their selections into bash scripts for the monerod-
      ...
 
 (script/ajax)
+
      function speedup(value){
      $.ajax({
      url:"speed_up.php", //the page containing php script
@@ -123,7 +125,9 @@ These drop down boxes output their selections into bash scripts for the monerod-
      data: ({value}),
 
 value=### is then sent to /var/www/html/speed_up.php as user 'www-data'
+
 (example speed_up.php)
+
      <?php
      $VALUE = $_POST["value"];
      $fp = fopen('/home/pinodexmr/limit-rate-up.sh', 'w');
