@@ -186,3 +186,91 @@ Therefore the systemd service for tor on the PiNode-XMR is configured as such:
      ExecStart=/usr/bin/torsocks /home/pinodexmr/monerod-start-tor.sh
      RestartSec=30
      Restart=always
+
+Sources:
+* https://github.com/monero-project/monero/blob/master/ANONYMITY_NETWORKS.md#behavior
+* https://github.com/monero-project/monero#using-tor
+* https://monerodocs.org/interacting/monerod-reference/#p2p-network
+
+### Stop Monerod - tor [button]
+
+Calls the same stop php,
+
+     exec("sudo systemctl stop monerod-start-tor.service");
+
+as clearnet function, file names and order should be intuitive.
+
+### Mining: start/stop
+
+Is again the same as the clearnet monerod start/stop buttons, (ajax/php -> systemd with sudoers permission). I'm trying not to bloat this wiki with too much repeating code.
+
+The only changes to the mining start command are found in the /home/pinodexmr/monerod-start-mining.sh script:
+
+     ./monerod --start-mining=$MINING_ADDRESS --bg-mining-miner-target=$MINING_INTENSITY
+
+Where $MINING_ADDRESS is the user set variable collected from the free text field on the UI.
+
+$MINING_INTENSITY is set at a default value of 50% and can be user set via web-terminal.
+
+Mining is only available once node is 100% sync'd.
+
+### Check for Update
+
+There is a file located in the /home/pinodexmr/ directory called 'current_ver.sh' containing the current version number expressed without decimal points:
+
+(example)
+
+     #!/bin/bash
+     CURRENT_VERSION=01402
+
+
+On update button click the html processes a script function via ajax to run "monerod-update.php"
+
+All php files are held local to user 'www-data' at /var/www/html/
+
+The php contains the following to start the systemd service:
+
+     <?php 
+     exec("sudo systemctl start monerod-update.service");
+     echo "Your PiNode-XMR has begun it's Update Script\n\nIf a new version is found to be available then update takes approx 5 mins\n\nCheck for completed update at 'Node Version' under 'Node Status' tab";
+     ?>
+
+Due to permission limits, exceptions are made in the 'sudoers' file (/etc/sudoers) to allow user 'www-data' to execute the 'sudo' command without a password:
+
+(/etc/sudoers) example
+    www-data ALL=(ALL) NOPASSWD: /bin/systemctl start monerod-update.service
+
+With permission granted the systemd monerod-update service is started. However note in this config the 'Type' is a 'oneshot'. Commanding systemd to run the /home/pinodexmr/monerod-update.sh script only once as user 'pinodexmr'
+
+(example)
+
+     [Service]
+     ExecStart=/bin/bash Updater.sh
+     WorkingDirectory=/home/pinodexmr/
+     StandardOutput=inherit
+     StandardError=inherit
+     Type=oneshot
+     RemainAfterExit=true
+     Restart=no
+     User=pinodexmr
+
+Running script `Updater.sh`:
+
+The General process of the updater script is as follows:
+
+* Is there a new version available?
+  * Download a file called `xmr-new-ver.sh` from this repository (contains monerod version number without decimals)
+  * `wget -q https://raw.githubusercontent.com/shermand100/pinode-xmr/master/xmr-new-ver.sh -O /home/pinodexmr/xmr-new-ver.sh`
+* Compare the Monero version number from `xmr-new-ver.sh` with `current-ver.sh`
+  * If `current-ver.sh` = `xmr-new.ver.sh` then node is up to date. Do nothing.
+  * If `current-ver.sh` is less than `xmr-new-ver.sh`
+    * Run all three systemd stop commands
+    * Wait 30 seconds for processes to stop
+    * Delete Monerod directory /home/pinodexmr/monero/
+    * Make a new empty Monero directory at /home/pinodexmr/monero/
+    * Download new Monero cli from https://downloads.getmonero.org/cli/linuxarm7
+    * Unpack the directory into /home/pinodexmr/monero/ with  `tar -xvf ./linuxarm7 -C /home/pinodexmr/monero --strip $STRIP` **NOTE** The STRIP variable is a new requirement to remove subdirectories when unpacking and is dependant on how the Monero dev's release and package new versions. Recently STRIP 2 has instead become STRIP 1, this variable copes with this change.
+    * Restart monerod & systemd service
+    * `current-ver.sh` is updated with new version number
+    * Remove now un-needed `xmr-new-ver.sh` & `linuxarm7` files
+
