@@ -20,4 +20,4 @@ Again it should be noted that SSH security settings are configured that:
 
 * Root login is disabled
 * Only allowed user is 'pinodexmr'
-* fail2ban is in it's default configuration. Unlimited connection attempts are allowed from local hosts (127.0.0.1). Unauthorised attempts from external connections result in a 600 second (10 minute) IP ban.
+* fail2ban is in it's default configuration. Unlimited connection attempts are allowed from local hosts (127.0.0.1). Unauthorised attempts from external connections result in a 600 second/10 minute IP ban. (For 3 unsuccessful login attempts within 10 minutes).
