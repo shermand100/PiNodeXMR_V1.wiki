@@ -74,3 +74,38 @@ The file free-h.txt is populated by bash script /home/pinodexmr/free-h.sh callin
     free -h -w / > /var/www/html/free-h.txt
 
 This script is called every 60 seconds via crontab
+
+### Enable/Disable swap file
+
+On button click the html processes a script function via ajax to run "enable-swap.php.php"
+
+All php files are held local to user 'www-data' at /var/www/html/
+
+The php contains the following to start the systemd service:
+
+     <?php 
+     exec("sudo systemctl start enable-swap.service");
+     echo "2GB swap-file enabled";
+     ?>
+
+Due to permission limits, exceptions are made in the 'sudoers' file (/etc/sudoers) to allow user 'www-data' to execute the 'sudo' command without a password:
+
+(/etc/sudoers) example www-data ALL=(ALL) NOPASSWD: /bin/systemctl start enable-swap.service
+
+With permission granted the systemd service is started. From here in the systemd config the user under which to run the service can be specified:
+
+`[Service]`
+`ExecStart=/bin/bash enable-swap.sh`
+`WorkingDirectory=/home/pinodexmr/`
+`StandardOutput=inherit`
+`StandardError=inherit`
+`Type=oneshot`
+`RemainAfterExit=true`
+`Restart=no`
+`User=pinodexmr`
+
+The service runs the command `sudo dphys-swapfile swapon`
+
+The swap file size has been pre-configured at 2GB with `sudo nano /etc/dphys-swapfile` and changing `CONF_SWAPSIZE=1000` to `CONF_SWAPSIZE=2000`. Then `sudo dphys-swapfile setup`.
+
+The 'disable' swapfile button works in the same way however the script to simply commands `sudo dphys-swapfile swapoff`
