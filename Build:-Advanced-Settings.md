@@ -274,3 +274,20 @@ The General process of the updater script is as follows:
     * `current-ver.sh` is updated with new version number
     * Remove now un-needed `xmr-new-ver.sh` & `linuxarm7` files
 
+### Power Off: Safe Shutdown of PiNode-XMR
+
+This button ajax/php calls the systemd service `shutdown.service`.
+
+The systemd shutdown service oneshot calls the script /home/pinodexmr/shutdown.sh as user 'pinodexmr'
+
+`sudo shutdown`
+
+This starts a 60 second shutdown
+
+### Kill Process - monerod
+
+This kill process button calls the systemd service `kill.service`
+
+The service calls a oneshot script /home/pinodexmr/kill.sh
+
+`kill.sh` contains `sudo killall -9 monerod` stopping any process called 'monerod'
