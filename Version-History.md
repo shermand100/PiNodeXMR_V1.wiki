@@ -4,9 +4,12 @@ _Example: 3.11.18 - would be the 3rd release in the month of November 2018
 ## 0.11.19
 
 * Monero 0.15.0 update
+* Included the "Monero onion block explorer" as a trial feature.
 * PiNode-XMR now based on Debian Buster for Pi4 support (confirmed)
 * Add weekly crontab to remove growing log files from /home/pinodexmr/.bitmonero
 * Addition of 'sed' filter to all status commands to remove unnecessary Monero version readout when printing to web status pages. Should give better user experience to status readout on high CPU load (initial sync)
+* Updater improved to readout SHA256 hash of new Monero version before update installed. User confirms (Y/N) hash correct before install. Hash for comparison at getmonero.org
+* init.sh (initialisation script) streamlined as some features now handled by updater script.
 
 ## 0.6.19
 
