@@ -43,13 +43,11 @@ The Web-UI is fed it's information from text files, these text files are generat
 
 Those commands are in self titled scripts run by the crontab every 60 seconds (with the exception of the Hardware storage status (4 hourly), Node Peer list Full (4 hourly), Node Version (hourly) and a cleaning script to remove old log files (weekly, sunday midnight).
 
-It was found however that when the node was under stress on initial sync for example, the above syntax may not have finished processing, leading to a duplicate process being started to generate the next minutes stats. This would continually get worse until system resources were depleted.
-
-To solve this since the PiNode-XMR v0.6.19 release lock files are used to prevent duplicate stats generation scripts running if the the previous one hasn't yet completed. This gives the crontab file the following format for a 60 second cycle:
+It was found however that when the node was under stress on initial sync for example, the above syntax may not have finished processing, leading to a duplicate process being started to generate the next minutes stats. This would continually get worse until system resources were depleted. Lock files have since been introduced to prevent this so `crontab -e` takes the following format
 
 `* * * * * /usr/bin/flock -n /home/pinodexmr/flock/<lock-name>.lock /home/pinodexmr/<script-name>.sh`
 
-This has given solid stable results, however the new monero (v0.14.1.0) has started outputting it's version number as soon as a command is sent to it, it then pauses to process the command read-out. The problem this causes is that the generated text file is instantly overwritten with the version number and can spend a large portion of it's minute unpopulated with the desired result of the command. This delay only occurs when under stress, but is a bit disheartening for a new user performing in initial sync to be getting patchy status readouts. As of PiNode-XMR version 2.12.19 I have been able to remove the header from every status update, but this can produce an empty white box untill the rest of the status update is produced.
+This has given solid stable results. However since Monero v0.14.1.0 it started outputting it's version number as soon as a command is sent to it, it then pauses to process the status read-out. The problem this causes is that the generated text file is instantly overwritten with the version number and can spend a large portion of it's minute unpopulated. This delay only occurs when under stress, but is a bit disheartening for a new user performing in initial sync to be getting patchy status readouts. As of PiNode-XMR version 2.12.19 I have been able to remove the header from every status update reducing the time a status box appears empty but you may still see a white box until the rest of the status update is produced.
 
 ### IPv6
 
