@@ -1,5 +1,26 @@
-**PiNode-XMR version numbers take the UK date format prefixed with release number if needed.** 
-_Example: 3.11.18 - would be the 3rd release in the month of November 2018
+**PiNode-XMR version numbers take the date format prefixed with release number if needed.** 
+
+Examples: 
+* Version 3 onward - 3.20.03 - Major-Version.Year.Month
+* Version 2 and before - 2.12.19 - Major-Version.Month.Year
+
+Format was changed to allow better sequential updates in scripts (32004 numerically succeeds 32003 better in new format)
+
+## 3.20.04
+* Monero 0.15.0.5
+* Block explorer 2020-01-07
+* Web terminal menu complete (whiptail menu) with many additional tools
+  * Agnostics, SD card health checker
+  * raspi-config incorporated for easier WiFi and hardware setup
+  * Passwords for user 'pinodexmr' and RPC configured separately
+  * USB storage setup now via UDF format courtesy of JElchison's script. Allows cross platform blockchain import.
+  * Updater menu for all services including background packages
+  * Pop blocks option to assist in recovering stuck chain
+  * View tor NYX (bandwidth) from this menu using password "PiNodeXMR"
+  * PiVPN - OpenVPN configuration
+ 
+
+tor no longer installed as default due to global 
 
 ## 2.12.19
 
