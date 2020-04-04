@@ -35,4 +35,5 @@ The following list of devices will require members of the community to participa
 |Asus Tinkerboard| [buster_current_minimal](https://dl.armbian.com/tinkerboard/)  | PENDING| ❓        |❓                 |     |
 
 
-#### I'd love to hear from other users of their installation experience. Including devices not listed above or variants of.
+#### I'd love to hear from other users of their installation experience. Including devices not listed above or variants of. If you would like to contribute by being a tester please see [https://github.com/shermand100/pinode-xmr/issues/17](https://github.com/shermand100/pinode-xmr/issues/17) and leave your results there as a comment or the usual means via the PiNode-XMR [Reddit](https://www.reddit.com/r/pinode/) or [telegram](t.me/PiNodeXMR)
+
